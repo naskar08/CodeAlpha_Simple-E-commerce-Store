@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ShopEase</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .details-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        }
+
+        .details-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            border-radius: 15px;
+            background: #f7f6fc;
+        }
+
+        .details-info {
+            text-align: left;
+            padding: 15px 0;
+        }
+
+        .details-info h1 {
+            color: #39216e;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .details-price {
+            color: #6c45d9;
+            font-size: 27px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .details-description {
+            color: #666;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .stock-info {
+            color: green;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .quantity-box button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #6c45d9;
+            color: white;
+            font-size: 18px;
+        }
+
+        .quantity-box span {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .details-info .add-cart-btn {
+            background: linear-gradient(135deg, #6c45d9, #8c65ed);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .details-info .back-btn {
+            background: #eee;
+            color: #39216e;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .details-container {
+                grid-template-columns: 1fr;
+                margin: 25px 15px;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .details-image img {
+                height: 280px;
+            }
+
+            .details-info h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ShopEase</h2>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart 🛒</a>
+                <a href="orders.html">My Orders</a>
+                <a href="login.html">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="products-section">
+
+        <h1>Product Details</h1>
+        <p>Explore product information</p>
+
+        <div id="productDetails">
+            <p>Loading product details...</p>
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+    <script>
+        const API_URL_DETAILS = "http://localhost:5000/api";
+
+        let selectedQuantity = 1;
+        let currentProduct = null;
+
+        async function loadProductDetails() {
+            const container = document.getElementById("productDetails");
+
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get("id");
+
+            if (!productId) {
+                container.innerHTML = "<p>Product ID not found.</p>";
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL_DETAILS}/products`);
+
+                if (!response.ok) {
+                    throw new Error("Unable to load products");
+                }
+
+                const products = await response.json();
+
+                currentProduct = products.find(
+                    product => product._id === productId
+                );
+
+                if (!currentProduct) {
+                    container.innerHTML = "<p>Product not found.</p>";
+                    return;
+                }
+
+                displayProductDetails();
+
+            } catch (error) {
+                container.innerHTML =
+                    "<p>Unable to load product details. Please try again.</p>";
+
+                console.error(error);
+            }
+        }
+
+        function displayProductDetails() {
+            const container = document.getElementById("productDetails");
+
+            container.innerHTML = `
+                <div class="details-container">
+
+                    <div class="details-image">
+                        <img
+                            src="${currentProduct.image || 'https://placehold.co/400x300?text=Product'}"
+                            alt="${currentProduct.name}"
+                            onerror="this.src='https://placehold.co/400x300?text=Product'"
+                        >
+                    </div>
+
+                    <div class="details-info">
+
+                        <h1>${escapeHTML(currentProduct.name)}</h1>
+
+                        <p class="details-price">
+                            ₹${currentProduct.price}
+                        </p>
+
+                        <p class="details-description">
+                            ${escapeHTML(currentProduct.description || "No description available.")}
+                        </p>
+
+                        <p class="stock-info">
+                            Available Stock: ${currentProduct.stock}
+                        </p>
+
+                        <div class="quantity-box">
+                            <button type="button" onclick="decreaseQuantity()">−</button>
+
+                            <span id="quantityValue">1</span>
+
+                            <button type="button" onclick="increaseQuantity()">+</button>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="add-cart-btn"
+                            onclick="addProductToCart()"
+                        >
+                            Add to Cart 🛒
+                        </button>
+
+                        <br>
+
+                        <button
+                            type="button"
+                            class="back-btn"
+                            onclick="window.location.href='products.html'"
+                        >
+                            ← Back to Products
+                        </button>
+
+                    </div>
+                </div>
+            `;
+        }
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        function increaseQuantity() {
+            if (selectedQuantity < currentProduct.stock) {
+                selectedQuantity++;
+                document.getElementById("quantityValue").textContent =
+                    selectedQuantity;
+            } else {
+                alert("Maximum available stock reached!");
+            }
+        }
+
+        function decreaseQuantity() {
+            if (selectedQuantity > 1) {
+                selectedQuantity--;
+                document.getElementById("quantityValue").textContent =
+                    selectedQuantity;
+            }
+        }
+
+        function addProductToCart() {
+            if (!currentProduct || currentProduct.stock < 1) {
+                alert("This product is currently out of stock.");
+                return;
+            }
+
+            const cart = getCart();
+
+            const existingItem = cart.find(
+                item => item.productId === currentProduct._id
+            );
+
+            const existingQuantity = existingItem
+                ? existingItem.quantity
+                : 0;
+
+            if (existingQuantity + selectedQuantity > currentProduct.stock) {
+                alert("Not enough stock available!");
+                return;
+            }
+
+            if (existingItem) {
+                existingItem.quantity += selectedQuantity;
+            } else {
+                cart.push({
+                    productId: currentProduct._id,
+                    quantity: selectedQuantity
+                });
+            }
+
+            saveCart(cart);
+
+            alert("Product added to cart successfully!");
+        }
+
+        loadProductDetails();
+    </script>
+
+</body>
+</html>

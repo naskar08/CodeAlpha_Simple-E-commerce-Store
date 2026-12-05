@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - ShopEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="logo">ShopEase</h2>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart 🛒</a>
+    </div>
+</nav>
+
+<section class="products-section">
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Secure Payment</h1>
+            <p>Choose your preferred payment method.</p>
+
+            <h2 id="paymentAmount">Total: ₹0</h2>
+
+            <form id="paymentForm">
+
+                <h3>Select Payment Method</h3>
+
+                <label>
+                    <input type="radio" name="paymentMethod"
+                           value="UPI" checked>
+                    UPI Payment
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="radio" name="paymentMethod"
+                           value="Card">
+                    Debit / Credit Card
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="radio" name="paymentMethod"
+                           value="Cash on Delivery">
+                    Cash on Delivery
+                </label>
+
+                <div id="upiDetails">
+                    <input type="text" id="upiId"
+                           placeholder="Enter Demo UPI ID">
+                </div>
+
+                <div id="cardDetails" style="display:none;">
+                    <input type="text" id="cardNumber"
+                           placeholder="Demo Card Number"
+                           maxlength="19">
+
+                    <input type="text" id="cardName"
+                           placeholder="Card Holder Name">
+
+                    <input type="text" id="expiry"
+                           placeholder="MM/YY" maxlength="5">
+
+                    <input type="password" id="cvv"
+                           placeholder="Demo CVV" maxlength="3">
+                </div>
+
+                <button type="submit">Pay Now</button>
+
+                <p id="paymentMessage"></p>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

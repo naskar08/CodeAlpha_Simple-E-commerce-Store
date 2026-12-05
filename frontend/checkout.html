@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">ShopEase</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart 🛒</a>
+            <a href="profile.html">My Profile</a>
+            <a href="orders.html">My Orders</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <section class="products-section">
+
+        <h1>Checkout</h1>
+        <p>Complete your order details</p>
+
+        <div class="login-container">
+
+            <form class="login-box" id="checkoutForm">
+
+                <h2>Delivery Details</h2>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="customerEmail"
+                    placeholder="Enter Your Email"
+                    required
+                >
+
+                <textarea
+                    id="address"
+                    placeholder="Enter Your Full Delivery Address"
+                    required
+                ></textarea>
+
+                <h2>Payment Method</h2>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="UPI"
+                        required
+                    >
+                    UPI
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="Card"
+                    >
+                    Credit / Debit Card
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="Cash on Delivery"
+                    >
+                    Cash on Delivery
+                </label>
+
+                <h3 id="checkoutTotal">Total: ₹0</h3>
+
+                <button type="submit">Place Order</button>
+
+                <p id="checkoutMessage"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
